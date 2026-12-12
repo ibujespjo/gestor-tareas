@@ -111,7 +111,7 @@ namespace GestorTareas
                         break;
 
                     default:
-                        Console.WriteLine("Opcion no disponible aun o invalida.");
+                        Console.WriteLine("Opcion invalida. Elija un numero del 1 al 5.");
                         break;
                 }
             }
