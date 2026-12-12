@@ -69,6 +69,56 @@ namespace GestorTareas
                         }
                         break;
 
+                    case "3":
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas para marcar.");
+                        }
+                        else
+                        {
+                            for (int i = 0; i < tareas.Count; i++)
+                            {
+                                string estado = tareas[i].Hecha ? "[Hecha]" : "[Pendiente]";
+                                Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) - {tareas[i].Nombre}");
+                            }
+                            Console.Write("Numero de tarea a marcar como hecha: ");
+                            if (int.TryParse(Console.ReadLine(), out int numHecha) && numHecha >= 1 && numHecha <= tareas.Count)
+                            {
+                                tareas[numHecha - 1].Hecha = true;
+                                Console.WriteLine("Tarea marcada como hecha.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Numero de tarea invalido.");
+                            }
+                        }
+                        break;
+
+                    case "4":
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas para eliminar.");
+                        }
+                        else
+                        {
+                            for (int i = 0; i < tareas.Count; i++)
+                            {
+                                string estado = tareas[i].Hecha ? "[Hecha]" : "[Pendiente]";
+                                Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) - {tareas[i].Nombre}");
+                            }
+                            Console.Write("Numero de tarea a eliminar: ");
+                            if (int.TryParse(Console.ReadLine(), out int numEliminar) && numEliminar >= 1 && numEliminar <= tareas.Count)
+                            {
+                                tareas.RemoveAt(numEliminar - 1);
+                                Console.WriteLine("Tarea eliminada.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Numero de tarea invalido.");
+                            }
+                        }
+                        break;
+
                     case "5":
                         continuar = false;
                         Console.WriteLine("Saliendo del programa...");
