@@ -51,6 +51,23 @@ namespace GestorTareas
                         });
                         Console.WriteLine("Tarea agregada correctamente.");
                         break;
+                        
+                    case "2":
+                        if (tareas.Count == 0)
+                        {
+                            Console.WriteLine("No hay tareas registradas.");
+                        }
+                        else
+                        {
+                            var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+                            Console.WriteLine("\n--- TAREAS (ORDENADAS POR PRIORIDAD) ---");
+                            for (int i = 0; i < ordenadas.Count; i++)
+                            {
+                                string estado = ordenadas[i].Hecha ? "[Hecha]" : "[Pendiente]";
+                                Console.WriteLine($"{i + 1}. {estado} (Prioridad {ordenadas[i].Prioridad}) - {ordenadas[i].Nombre}");
+                            }
+                        }
+                        break;
 
                     case "5":
                         continuar = false;
