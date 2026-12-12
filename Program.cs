@@ -4,12 +4,6 @@ using System.Linq;
 
 namespace GestorTareas
 {
-    class Tarea
-    {
-        public string Nombre { get; set; } = string.Empty;
-        public int Prioridad { get; set; }
-        public bool Hecha { get; set; }
-    }
 
     class Program
     {
@@ -76,11 +70,7 @@ namespace GestorTareas
                         }
                         else
                         {
-                            for (int i = 0; i < tareas.Count; i++)
-                            {
-                                string estado = tareas[i].Hecha ? "[Hecha]" : "[Pendiente]";
-                                Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) - {tareas[i].Nombre}");
-                            }
+                            MostrarTareas(tareas);
                             Console.Write("Numero de tarea a marcar como hecha: ");
                             if (int.TryParse(Console.ReadLine(), out int numHecha) && numHecha >= 1 && numHecha <= tareas.Count)
                             {
@@ -101,11 +91,7 @@ namespace GestorTareas
                         }
                         else
                         {
-                            for (int i = 0; i < tareas.Count; i++)
-                            {
-                                string estado = tareas[i].Hecha ? "[Hecha]" : "[Pendiente]";
-                                Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) - {tareas[i].Nombre}");
-                            }
+                            MostrarTareas(tareas);
                             Console.Write("Numero de tarea a eliminar: ");
                             if (int.TryParse(Console.ReadLine(), out int numEliminar) && numEliminar >= 1 && numEliminar <= tareas.Count)
                             {
@@ -125,9 +111,17 @@ namespace GestorTareas
                         break;
 
                     default:
-                        Console.WriteLine("Opcion no disponible aun o invalida.");
+                        Console.WriteLine("Opcion invalida. Elija un numero del 1 al 5.");
                         break;
                 }
+            }
+        }
+                static void MostrarTareas(List<Tarea> tareas)
+        {
+            for (int i = 0; i < tareas.Count; i++)
+            {
+                string estado = tareas[i].Hecha ? "[Hecha]" : "[Pendiente]";
+                Console.WriteLine($"{i + 1}. {estado} (Prioridad {tareas[i].Prioridad}) - {tareas[i].Nombre}");
             }
         }
     }
