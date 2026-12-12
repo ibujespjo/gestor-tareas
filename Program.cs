@@ -1,1 +1,67 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace GestorTareas
+{
+    class Tarea
+    {
+        public string Nombre { get; set; } = string.Empty;
+        public int Prioridad { get; set; }
+        public bool Hecha { get; set; }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            var tareas = new List<Tarea>();
+            bool continuar = true;
+
+            while (continuar)
+            {
+                Console.WriteLine("\n--- GESTOR DE TAREAS ---");
+                Console.WriteLine("1. Agregar tarea");
+                Console.WriteLine("2. Listar tareas");
+                Console.WriteLine("3. Marcar como hecha");
+                Console.WriteLine("4. Eliminar tarea");
+                Console.WriteLine("5. Salir");
+                Console.Write("Elija una opcion: ");
+
+                string? opcion = Console.ReadLine();
+
+                switch (opcion)
+                {
+                    case "1":
+                        Console.Write("Nombre de la tarea: ");
+                        string? nombre = Console.ReadLine();
+
+                        int prioridad;
+                        Console.Write("Prioridad (1 a 3): ");
+                        while (!int.TryParse(Console.ReadLine(), out prioridad) || prioridad < 1 || prioridad > 3)
+                        {
+                            Console.Write("Ingrese un numero valido entre 1 y 3: ");
+                        }
+
+                        tareas.Add(new Tarea
+                        {
+                            Nombre = string.IsNullOrWhiteSpace(nombre) ? "Sin titulo" : nombre.Trim(),
+                            Prioridad = prioridad,
+                            Hecha = false
+                        });
+                        Console.WriteLine("Tarea agregada correctamente.");
+                        break;
+
+                    case "5":
+                        continuar = false;
+                        Console.WriteLine("Saliendo del programa...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Opcion no disponible aun o invalida.");
+                        break;
+                }
+            }
+        }
+    }
+}
